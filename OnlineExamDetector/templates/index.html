@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Examination System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        #timer, #warning {
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        #timer {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        #warning {
+            background: #f8d7da;
+            color: #721c24;
+            margin-top: 10px;
+        }
+
+        p {
+            font-weight: bold;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+            resize: none;
+        }
+
+        textarea:focus {
+            border-color: #4facfe;
+            outline: none;
+            box-shadow: 0 0 5px #4facfe;
+        }
+
+        button {
+            background: #4facfe;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: auto;
+        }
+
+        button:hover {
+            background: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🎓 Online Examination Portal</h2>
+
+<p id="timer">Time Left: 10:00</p>
+<p id="warning">Warnings: 0</p>
+
+<form method="POST" action="/submit">
+
+    <!-- 🔥 STUDENT DETAILS -->
+    <h3>👤 Student Information</h3>
+
+    <label>Full Name:</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>Register Number:</label><br>
+    <input type="text" name="regno" required><br><br>
+
+    <label>Department:</label><br>
+    <input type="text" name="class" required><br><br>
+
+    <label>Sem / Year:</label><br>
+    <input type="text" name="section" required><br><br>
+
+    <hr>
+
+    <!-- QUESTIONS -->
+
+    <p>1. Explain Artificial Intelligence and its applications in modern technology.</p>
+    <textarea name="q1" rows="4"></textarea>
+
+    <p>2. What is Machine Learning?</p>
+    <textarea name="q2" rows="4"></textarea>
+
+    <p>3. What is Deep Learning?</p>
+    <textarea name="q3" rows="4"></textarea>
+
+    <p>4. Define Data Science.</p>
+    <textarea name="q4" rows="4"></textarea>
+
+    <p>5. What are Neural Networks?</p>
+    <textarea name="q5" rows="4"></textarea>
+
+    <p>6. Explain Natural Language Processing.</p>
+    <textarea name="q6" rows="4"></textarea>
+
+    <p>7. What is Computer Vision?</p>
+    <textarea name="q7" rows="4"></textarea>
+
+    <p>8. What is Robotics?</p>
+    <textarea name="q8" rows="4"></textarea>
+
+    <p>9. What is AI Ethics?</p>
+    <textarea name="q9" rows="4"></textarea>
+
+    <p>10. Explain Expert Systems.</p>
+    <textarea name="q10" rows="4"></textarea>
+
+    <button type="submit" onclick="isSubmitting = true;">Submit Exam</button>
+    
+</form>
+
+</div>
+
+<!-- 🔥 TAB SWITCH WARNING -->
+<script>
+let warningCount = 0;
+const maxWarnings = 3;
+let isSubmitting = false; // 🔥 NEW
+
+document.addEventListener("visibilitychange", function() {
+    if (document.hidden && !isSubmitting) {  // 🔥 condition added
+        warningCount++;
+
+        alert("⚠️ Do not switch tabs!");
+
+        document.getElementById("warning").innerText = "Warnings: " + warningCount;
+
+        if (warningCount >= maxWarnings) {
+            alert("❌ Too many warnings! Submitting exam...");
+            isSubmitting = true;
+            document.querySelector("form").submit();
+        }
+    }
+});
+</script>
+
+<!-- 🔥 TIMER -->
+<script>
+let timeLeft = 600;
+
+let timer = setInterval(function() {
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+
+    document.getElementById("timer").innerText =
+        "Time Left: " + minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+
+    timeLeft--;
+
+    if (timeLeft < 0) {
+        clearInterval(timer);
+        alert("⏰ Time is up!");
+        document.querySelector("form").submit();
+    }
+}, 1000);
+</script>
+
+<script>
+// 🚫 Disable Right Click
+document.addEventListener("contextmenu", function(e) {
+    e.preventDefault();
+    alert("🚫 Right click is disabled!");
+});
+
+// 🚫 Disable Copy
+document.addEventListener("copy", function(e) {
+    e.preventDefault();
+    alert("🚫 Copy is not allowed!");
+});
+
+// 🚫 Disable Paste
+document.addEventListener("paste", function(e) {
+    e.preventDefault();
+    alert("🚫 Paste is not allowed!");
+});
+
+// 🚫 Disable Cut
+document.addEventListener("cut", function(e) {
+    e.preventDefault();
+    alert("🚫 Cut is not allowed!");
+});
+
+// 🚫 Disable Keyboard Shortcuts (Ctrl+C, Ctrl+V, Ctrl+X, Ctrl+A)
+document.addEventListener("keydown", function(e) {
+    if (e.ctrlKey) {
+        e.preventDefault();
+        alert("🚫 Shortcut keys are disabled!");
+    }
+});
+</script>
+
+</body>
+</html>
